@@ -323,6 +323,14 @@ class AppProvider extends ChangeNotifier with WidgetsBindingObserver {
     notifyListeners();
   }
 
+  void goHome() {
+    if (_selectedNavIndex == 0 && _navHistory.isEmpty) return;
+    _selectedNavIndex = 0;
+    _navHistory.clear();
+    unawaited(_persistStartupState());
+    notifyListeners();
+  }
+
   Future<void> _refreshStoreSetupStatus({bool persist = true}) async {
     try {
       final response = await ApiService.get(ApiConfig.storeProfile);

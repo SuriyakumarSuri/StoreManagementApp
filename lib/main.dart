@@ -87,6 +87,13 @@ class _BackPressExitScopeState extends State<BackPressExitScope> {
   DateTime? _lastBackPress;
 
   void _handleBackPress() {
+    final provider = context.read<AppProvider>();
+    if (provider.isAuthenticated && provider.selectedNavIndex != 0) {
+      _lastBackPress = null;
+      provider.goHome();
+      return;
+    }
+
     final now = DateTime.now();
     final pressedRecently = _lastBackPress != null &&
         now.difference(_lastBackPress!) <= _backPressWindow;
